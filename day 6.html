@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aria Studio | Creative Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07131f;
+      --panel: rgba(255,255,255,0.08);
+      --panel-strong: rgba(255,255,255,0.12);
+      --text: #f4f7fb;
+      --muted: #9ca9b8;
+      --accent: #6ee7f7;
+      --accent-2: #8b7cff;
+      --border: rgba(255,255,255,0.14);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(110,231,247,0.16), transparent 28%),
+        linear-gradient(135deg, #07131f 0%, #0f1d2e 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 60px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    nav a:hover { color: var(--text); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+      padding: 28px 0 36px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      font-size: 0.78rem;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 36px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+      margin: 0 0 14px;
+    }
+
+    .lead {
+      font-size: 1.04rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 0 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #02111b; }
+    .btn-secondary { background: rgba(255,255,255,0.04); }
+
+    .mini-stats {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .mini-stats span {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .hero-card {
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 1px solid rgba(255,255,255,0.1);
+      pointer-events: none;
+    }
+
+    .placeholder-screen {
+      border-radius: 18px;
+      min-height: 320px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .placeholder-screen::after {
+      content: '';
+      position: absolute;
+      inset: 20px;
+      border: 1px dashed rgba(255,255,255,0.18);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .placeholder-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .placeholder-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 14px;
+      flex: 1;
+      align-items: center;
+    }
+
+    .placeholder-box {
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(110,231,247,0.28), rgba(139,124,255,0.25));
+      min-height: 140px;
+      border: 1px solid rgba(255,255,255,0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fdfefe;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .logo-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .logo-pill {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 12px;
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-pill strong { color: var(--text); }
+
+    section {
+      margin-top: 34px;
+      padding: 22px 0;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .section-title h2 {
+      font-size: 1.08rem;
+      margin: 0;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(255,255,255,0.16), transparent);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .card h3 { margin: 0 0 8px; font-size: 1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      min-height: 220px;
+    }
+
+    .project-card .placeholder-box {
+      min-height: 150px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 8px;
+    }
+
+    .contact {
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      background: linear-gradient(125deg, rgba(255,255,255,0.1), rgba(255,255,255,0.03));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      padding: 24px 0 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .project-grid, .card-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { flex-direction: column; gap: 10px; align-items: flex-start; }
+      nav { flex-wrap: wrap; }
+      .page { width: min(100% - 20px, 1200px); }
+      .placeholder-grid { grid-template-columns: 1fr; }
+      .contact { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a href="#" class="brand">
+        <span class="brand-mark">A</span>
+        <span>Aria Studio</span>
+      </a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Premium digital storytelling</div>
+        <h1>Clean portfolio design that feels as sharp as your work.</h1>
+        <p class="lead">I craft polished web experiences with thoughtful structure, elegant linework, and modern visuals that help founders and creators stand out.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Book a discovery call</a>
+          <a class="btn btn-secondary" href="#work">View selected work</a>
+        </div>
+        <div class="mini-stats">
+          <span>8+ years building brands</span>
+          <span>120 launches shipped</span>
+          <span>4.9/5 client rating</span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="placeholder-screen">
+          <div class="placeholder-top">
+            <span>Portfolio Preview</span>
+            <span>01 / 03</span>
+          </div>
+          <div class="placeholder-grid">
+            <div class="placeholder-box">Hero Visual</div>
+            <div class="placeholder-box">Brand Kit</div>
+          </div>
+        </div>
+        <div class="logo-row">
+          <span class="logo-pill"><strong>•</strong> Futura</span>
+          <span class="logo-pill"><strong>•</strong> Nova</span>
+          <span class="logo-pill"><strong>•</strong> Lumen</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-title">
+        <h2>Trusted by modern teams</h2>
+        <div class="line"></div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Elegant systems</h3>
+          <p>Every layout is built to feel intentional, airy, and refined from first scroll to final click.</p>
+        </div>
+        <div class="card">
+          <h3>Visual clarity</h3>
+          <p>Strong typography, clean spacing, and structured sections keep your story easy to follow.</p>
+        </div>
+        <div class="card">
+          <h3>Conversion-ready</h3>
+          <p>Each page is designed to guide visitors naturally toward discovery, booking, or purchase.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="section-title">
+        <h2>Featured projects</h2>
+        <div class="line"></div>
+      </div>
+      <div class="project-grid">
+        <div class="project-card">
+          <div class="placeholder-box">Project One</div>
+          <span class="tag">Brand + Web</span>
+          <h3>Northstar Studio</h3>
+          <p>A cinematic portfolio experience for a contemporary creative agency with multi-page storytelling.</p>
+        </div>
+        <div class="project-card">
+          <div class="placeholder-box">Project Two</div>
+          <span class="tag">Landing + UI</span>
+          <h3>Solace Labs</h3>
+          <p>A sleek launch page with clean sectioning, modular cards, and premium product presentation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-title">
+        <h2>Services</h2>
+        <div class="line"></div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Landing pages</h3>
+          <p>High-converting intro pages for launches, events, products, and personal brands.</p>
+        </div>
+        <div class="card">
+          <h3>Portfolio sites</h3>
+          <p>Thoughtful presentation systems for artists, designers, marketers, and consultants.</p>
+        </div>
+        <div class="card">
+          <h3>Visual direction</h3>
+          <p>Refined identity cues, layout decisions, and polished UI details that feel premium.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div>
+          <div class="tag">Let’s build something refined</div>
+          <h3 style="margin: 4px 0 0; font-size: 1.2rem;">Ready for a website that looks modern, calm, and professional?</h3>
+        </div>
+        <a class="btn btn-primary" href="mailto:hello@ariastudio.com">hello@ariastudio.com</a>
+      </div>
+    </section>
+
+    <footer>
+      Crafted with focus, clarity, and modern elegance.
+    </footer>
+  </div>
+</body>
+</html>
